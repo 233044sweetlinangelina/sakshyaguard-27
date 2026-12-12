@@ -194,7 +194,7 @@ Automated pre-hearing triage aid under e-Courts Phase III. Preserves
 full judicial discretion and two-point chain-of-custody verification.
 ===================================================================="""
 
-            st.download_button(
+
 
             with st.expander("📄 View BSA Section 63(4) Part A & Part B Combined Certificate"):
                 st.code(report_text, language="text")
