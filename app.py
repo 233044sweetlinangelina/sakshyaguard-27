@@ -175,12 +175,11 @@ with tab1:
 
             qr_payload = f"ECOURTS-VERIFY|{case_no}|{sha256_hash[:16]}|{upload_time}"
             qr_img = qrcode.make(qr_payload)
-qr_buf = io.BytesIO()
-qr_img.save(qr_buf, format="PNG")
-st.image(qr_buf.getvalue(), caption="Scan to Verify Day-1 Hash & CNR", width=160)
+            qr_buf = io.BytesIO()
+            qr_img.save(qr_buf, format="PNG")
+            st.image(qr_buf.getvalue(), caption="Scan to Verify Day-1 Hash & CNR", width=160)
             report_text = f"""====================================================================
-SAKSHYAGUARD — E-COURTS 1-PAGE DIGITAL EVIDENCE INTEGRITY REPORT
-====================================================================
+
 Case / CNR Number    : {case_no}
 Submission Channel   : {upload_mode}
 File Submitted       : {uploaded_file.name} ({len(file_bytes)} bytes)
