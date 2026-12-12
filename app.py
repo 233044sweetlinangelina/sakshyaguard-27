@@ -5,6 +5,7 @@ from datetime import datetime
 import io
 import wave
 import struct
+import qrcode
 
 st.set_page_config(page_title="SakshyaGuard | e-Courts Evidence Triage", page_icon="⚖️", layout="wide")
 
@@ -173,6 +174,10 @@ with tab1:
                     st.write(f"- ⚠️ {flag}")
 
             qr_payload = f"ECOURTS-VERIFY|{case_no}|{sha256_hash[:16]}|{upload_time}"
+            qr_img = qrcode.make(qr_payload)
+qr_buf = io.BytesIO()
+qr_img.save(qr_buf, format="PNG")
+st.image(qr_buf.getvalue(), caption="Scan to Verify Day-1 Hash & CNR", width=160)
             report_text = f"""====================================================================
 SAKSHYAGUARD — E-COURTS 1-PAGE DIGITAL EVIDENCE INTEGRITY REPORT
 ====================================================================
