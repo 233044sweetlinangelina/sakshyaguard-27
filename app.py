@@ -187,12 +187,14 @@ QR Verification Token: {qr_payload}
 
 --- BSA SECTION 63(4) COMPLIANCE STATUS ---
 [PART A - EVIDENCE PROVIDER]: {litigant_name} (Device: {device_info}) -> {'SIGNED (Aadhaar e-Sign)' if st.session_state.court_ledger[case_no]['part_a_signed'] else 'UNSIGNED / DRAFT'}
+[PART B - TECHNICAL EXPERT] : {'VERIFIED & DSC SIGNED by ' + st.session_state.court_ledger[case_no]['expert_name'] if part_b_done else 'PENDING INDEPENDENT EXPERT AUDIT'}
+
+--- JUDICIAL ADVISORY NOTE ---
+Automated pre-hearing triage aid under e-Courts Phase III. Preserves
+full judicial discretion and two-point chain-of-custody verification.
+===================================================================="""
+
             st.download_button(
-                label="⬇️ Download 1-Page Judicial Integrity Report (.txt)",
-                data=report_text,
-                file_name=f"Integrity_Report_{case_no.replace('/', '_')}.txt",
-                mime="text/plain"
-            )
 
             with st.expander("📄 View BSA Section 63(4) Part A & Part B Combined Certificate"):
                 st.code(report_text, language="text")
